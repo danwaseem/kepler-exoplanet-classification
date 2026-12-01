@@ -1,0 +1,4 @@
+@font-face { font-family:'Domine'; font-weight:400 700; font-style:normal; font-display:swap; src:url('/app/static/fonts/Domine-400-700.woff2') format('woff2'); }
+@font-face { font-family:'IBM Plex Sans'; font-weight:400 700; font-style:normal; font-display:swap; src:url('/app/static/fonts/IBMPlexSans.woff2') format('woff2'); }
+@font-face { font-family:'IBM Plex Mono'; font-weight:400; font-style:normal; font-display:swap; src:url('/app/static/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family:'IBM Plex Mono'; font-weight:600; font-style:normal; font-display:swap; src:url('/app/static/fonts/IBMPlexMono-600.woff2') format('woff2'); }

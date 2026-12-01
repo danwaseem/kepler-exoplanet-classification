@@ -159,10 +159,22 @@ def test_saved_split_retains_incomplete_kois():
 
 
 def test_source_does_not_train_other_classifiers():
+    """Person 3 and shared code must not train classifiers owned by other people.
+
+    Each teammate's own package under src/exoplanet/models/ may use the classifiers
+    that person owns. Everything else (stage files and shared modules) may not.
+    """
+    models_dir = ROOT / "src" / "exoplanet" / "models"
+    # Classifier names each teammate package is allowed to use.
+    owned = {"person2_knn_svm": {"KNeighbors", "SVC"}}
     for path in (ROOT / "src").rglob("*.py"):
         text = path.read_text(encoding="utf-8")
+        allowed = set()
+        if models_dir in path.parents:
+            allowed = owned.get(path.relative_to(models_dir).parts[0], set())
         for name in ("LogisticRegression", "KNeighbors", "SVC"):
-            assert name not in text, path.name
+            if name not in allowed:
+                assert name not in text, f"{path.name} uses {name}"
         if path.name != "stage4.py":
             assert "RandomForest" not in text, path.name
         if path.name not in {"stage2.py", "stage3.py"}:
