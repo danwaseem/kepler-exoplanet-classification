@@ -1,0 +1,4 @@
+# Extra packages for the demo. The project .venv already has pandas, numpy,
+# scikit-learn 1.9.1 and joblib from the repository requirements.txt.
+streamlit>=1.40
+plotly>=5.24
