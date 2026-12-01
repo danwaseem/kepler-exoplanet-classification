@@ -134,13 +134,13 @@ h1,h2,h3,h4 {{ font-family:'Domine',Georgia,serif !important; color:var(--cream)
 .callout b {{ color:var(--cream); }}
 
 /* replay chips */
-.rg {{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:.35rem; }}
+.rg {{ display:grid; grid-template-columns:repeat(12,1fr); gap:.5rem; margin-top:.35rem; }}
+.rg .chip {{ grid-column:span 3; }} .rg .chip:nth-child(n+5) {{ grid-column:span 4; }}
 .chip {{ background:rgba(10,15,30,.55); border:1px solid var(--edge); border-radius:12px; padding:.45rem .65rem; }}
 .chip.live {{ border-color:rgba(95,208,196,.6); }}
 .chip .cn {{ color:var(--cream); font-size:1.02rem; line-height:1.15; margin-bottom:.3rem; min-height:1.2em; }}
 .chip .cr {{ display:flex; align-items:center; justify-content:space-between; gap:.3rem; }}
 .chip .mk {{ font-weight:700; font-size:1.25rem; }}
-.chip.note {{ border-style:dashed; color:var(--muted); font-size:.92rem; line-height:1.3; display:flex; align-items:center; }}
 .pill.sm {{ font-size:.82rem; padding:.14rem .55rem; letter-spacing:0; }}
 
 /* footer */

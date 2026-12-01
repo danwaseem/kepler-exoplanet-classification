@@ -65,24 +65,33 @@ def load_test_rows():
 
 
 @st.cache_resource(show_spinner=False)
-def load_model(name):
-    """Return (artifact, error). The artifact is a dict with 'pipeline' and 'feature_columns'."""
+def _load(name):
+    """Load one saved artifact. Raises on any problem, so a failure is never cached (copying in a missing
+    file and pressing a button works without restarting the app)."""
     path = MODEL_PATHS[name]
     if not path.exists():
         hint = " Copy it from the shared Google Drive file into that folder." if name == "Random Forest" else ""
-        return None, f"File not found: {rel(path)}.{hint}"
+        raise RuntimeError(f"File not found: {rel(path)}.{hint}")
     try:
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             art = joblib.load(path)
-        bad = [str(w.message) for w in caught if "version" in str(w.message).lower()]
-        if bad:
-            return None, f"scikit-learn version mismatch, so live inference is disabled. {bad[0][:200]}"
-        if not isinstance(art, dict) or "pipeline" not in art or "feature_columns" not in art:
-            return None, "Unexpected artifact format (expected pipeline and feature_columns)."
-        return art, None
     except Exception as exc:  # noqa: BLE001 - show any load problem to the presenter
-        return None, f"Could not load model: {type(exc).__name__}: {str(exc)[:200]}"
+        raise RuntimeError(f"Could not load model: {type(exc).__name__}: {str(exc)[:200]}") from exc
+    bad = [str(w.message) for w in caught if "version" in str(w.message).lower()]
+    if bad:
+        raise RuntimeError(f"scikit-learn version mismatch, so live inference is disabled. {bad[0][:200]}")
+    if not isinstance(art, dict) or "pipeline" not in art or "feature_columns" not in art:
+        raise RuntimeError("Unexpected artifact format (expected pipeline and feature_columns).")
+    return art
+
+
+def load_model(name):
+    """Return (artifact, error). The artifact is a dict with 'pipeline' and 'feature_columns'."""
+    try:
+        return _load(name), None
+    except RuntimeError as exc:
+        return None, str(exc)
 
 
 def live_predict(name, koi):

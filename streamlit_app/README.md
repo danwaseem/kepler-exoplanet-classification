@@ -20,12 +20,16 @@ Streamlit has no file watcher here, so restart the app after editing `style.py` 
 
 Check everything before class: `.venv/bin/python streamlit_app/verify_demo.py`
 
+App state tests (live result matches the record, hidden answers, fallback, failed check): `.venv/bin/python -m pytest streamlit_app/test_app.py -q`. The root `pytest` does not collect this folder.
+
 ## Files needed on the presenting laptop
 
 - `results/person3/random_forest/tuned_forest.joblib` (about 10 MB, from the shared Drive, not in GitHub)
 - `results/person3/decision_tree/stage3/selected_development_tree.joblib` (in GitHub)
 - `streamlit_app/static/` (fonts and nebula image, in GitHub)
 - `data/processed/proposed_primary_matrix_unimputed.csv`, `results/final_test/*`, `results/person3/*`
+
+There is no mode switch. Live inference is used whenever the selected saved model loads. Saved replay appears only as a clearly labeled fallback. After Predict, the seven recorded predictions are revealed in the replay section.
 
 ## What is live and what is replay
 
@@ -61,7 +65,7 @@ Estimated navigation: about 12 clicks, 0.15 s each for the app and about 2 s eac
 
 ## Backup procedure
 
-- Random Forest file missing or wrong scikit-learn version: the result panel says "Model not available" and the Predict button is disabled. Click **Switch to Saved Prediction Replay** (or set **Mode** to **Saved replay**). The yellow tag reads "SAVED REPLAY" and no model runs. Say so out loud.
+- Random Forest file missing or wrong scikit-learn version: the result panel says "Model not available" and the Predict button is disabled. Click **Use Saved Prediction Replay**. The button then reads "Show saved Random Forest result", an amber "SAVED REPLAY MODE" tag appears, and no model runs. Say so out loud. Choosing the Decision Tree uses live inference again if its file loads.
 - The Pruned Decision Tree still runs live if only the forest file is missing.
 - Streamlit will not start: run `python demo/predict_koi.py --kepoi K00752.01 K07675.01` in a terminal, or show the slides.
 - Nothing needs the internet, Google Drive, or GitHub during the talk.
